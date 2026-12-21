@@ -1,36 +1,66 @@
-## Hi 👋, Welcome to my github profile 
+<a href="https://akankshcaimi.github.io/akanksh-caimi-portfolio/threshold/">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/hero-dark-mobile.svg">
+    <source media="(max-width: 600px)" srcset="assets/hero-light-mobile.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+    <img src="assets/hero-light.svg" width="100%" alt="Akanksh Caimi, applied AI and software engineer. MSc Applied Artificial Intelligence, University of Warwick, 2026. B.Tech Computer Science and Engineering, IIT Ropar, 2025.">
+  </picture>
+</a>
 
-<h3>I'm AKANKSH CAIMI, a post-graduate student, studying Applied Artificial Intelligence at The University of Warwick, UK. I have a keen interest in Artificial Intelligence, Machine Learning, Software Development, Data Structures and Algorithms and Blockchain, constantly seeking to improve my skills and knowledge in these fields.</h3>
+I build AI systems and the software around them. My MSc research trained language models to say “I don’t know” when they aren’t confident enough to answer. Before that, I studied computer science and engineering at IIT Ropar.
 
+[LinkedIn](https://www.linkedin.com/in/akanksh-caimi/) &nbsp;·&nbsp; [Portfolio](https://akankshcaimi.github.io/akanksh-caimi-portfolio/threshold/)
 
-# 🌐 Connect with me:
-<p align="left">
-<a href="https://www.linkedin.com/in/akanksh-caimi/" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg" alt="akanksh-caimi" height="30" width="40" /></a>
-<!-- <a href="https://codeforces.com/profile/akanksh_caimi" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/codeforces.svg" alt="akankshcaimi" height="30" width="40" /></a> -->
-<!-- <a href="https://leetcode.com/akankshcaimi/" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/leet-code.svg" alt="akankscaimi" height="30" width="40" /></a> -->
-<!-- <a href="https://auth.geeksforgeeks.org/user/akankshcaimi/" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/geeks-for-geeks.svg" alt="akankshcaimi" height="30" width="40" /></a> -->
-</p>
+### Teaching language models when not to answer
 
-<br/>
+<a href="https://github.com/AkankshCaimi/LLM-Abstention-Tuning">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/abstention-dark-mobile.svg">
+    <source media="(max-width: 600px)" srcset="assets/abstention-light-mobile.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/abstention-dark.svg">
+    <img src="assets/abstention-light.svg" width="100%" alt="500 trivia questions put to a fine-tuned Mistral-7B. As the required confidence rises from 0 to 0.9, wrong answers fall from 146 to 15 and declined questions rise from 11 to 287.">
+  </picture>
+</a>
 
- <!--# 💻 Tech Stack: -->
-# 🧰 My Toolkit
-![C](https://img.shields.io/badge/c-%2300599C.svg?style=for-the-badge&logo=c&logoColor=white) ![C++](https://img.shields.io/badge/c++-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white) ![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white) ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white) ![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=java&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![Python](https://img.shields.io/badge/python-%2314354C.svg?style=for-the-badge&logo=python&logoColor=white) ![Firebase](https://img.shields.io/badge/firebase-ffca28?style=for-the-badge&logo=firebase&logoColor=black) ![Heroku](https://img.shields.io/badge/heroku-%23430098.svg?style=for-the-badge&logo=heroku&logoColor=white) ![Bootstrap](https://img.shields.io/badge/bootstrap-%23563D7C.svg?style=for-the-badge&logo=bootstrap&logoColor=white) ![NodeJS](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white) ![NPM](https://img.shields.io/badge/NPM-%23000000.svg?style=for-the-badge&logo=npm&logoColor=white) ![ReactJS](https://img.shields.io/badge/react_js-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB) ![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white) ![GIT](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)  ![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white) ![NumPy](https://img.shields.io/badge/opencv-%23013243.svg?style=for-the-badge&logo=opencv&logoColor=white)
+My MSc dissertation. Each dot is one of 500 trivia questions put to a Mistral-7B model I fine-tuned. As the confidence it needs before answering rises from 0 to 0.9, wrong answers fall from 146 to 15. The cost is that it answers fewer questions: 43%, down from 98%.
 
-#### I have made some projects on topics which fascinated me, you can look at my stats here:
+Python, PyTorch, Hugging Face, LoRA &nbsp;·&nbsp; [Code and results](https://github.com/AkankshCaimi/LLM-Abstention-Tuning)
 
-# 🏆 My Github Stats:
+### Hall bookings for a community centre
+
+<a href="https://github.com/AkankshCaimi/community-centre-website">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/bookings-dark-mobile.svg">
+    <source media="(max-width: 600px)" srcset="assets/bookings-light-mobile.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/bookings-dark.svg">
+    <img src="assets/bookings-light.svg" width="100%" alt="A sample week of hall bookings: requests arrive, most are accepted, and one left unanswered for 48 hours is declined automatically.">
+  </picture>
+</a>
+
+A full-stack booking site for a community centre in Coventry, in development. Visitors request the hall, an admin accepts or declines, and any request left for 48 hours is declined automatically.
+
+React, Flask, PostgreSQL, Docker &nbsp;·&nbsp; [Code](https://github.com/AkankshCaimi/community-centre-website)
+
+### Chinatown, the board game, in your browser
+
+<a href="https://akankshcaimi.github.io/Chinatown-Board-Game/">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/chinatown-dark-mobile.svg">
+    <source media="(max-width: 600px)" srcset="assets/chinatown-light-mobile.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/chinatown-dark.svg">
+    <img src="assets/chinatown-light.svg" width="100%" alt="The Chinatown board: 85 lots across six blocks filling with shops from 1965 to 1970.">
+  </picture>
+</a>
+
+A free-time project. Three to five players trade lots and build shops across six years, on one shared screen or each on their own device.
+
+HTML, CSS, JavaScript &nbsp;·&nbsp; [Play it](https://akankshcaimi.github.io/Chinatown-Board-Game/) &nbsp;·&nbsp; [Code](https://github.com/AkankshCaimi/Chinatown-Board-Game)
+
+### Tools I use
 
 <table>
-  <tr>
-   <td><img src="https://github-readme-stats.vercel.app/api?username=AkankshCaimi&include_all_commits=true&count_private=true&show_icons=true&line_height=20&title_color=7A7ADB&icon_color=2234AE&text_color=D3D3D3&bg_color=0,000000,130F40" alt="AkankshCaimi" />
-    <td><img src="https://github-readme-stats.vercel.app/api/top-langs?username=AkankshCaimi&show_icons=true&locale=en&layout=compact&title_color=7A7ADB&icon_color=2234AE&text_color=D3D3D3&bg_color=0,000000,130F40" alt="AkankshCaimi" /></td>
-  </tr>
+  <tr><td><b>Languages</b></td><td>Python, C/C++, JavaScript, SQL</td></tr>
+  <tr><td><b>AI</b></td><td>PyTorch, TensorFlow, Hugging Face, scikit-learn</td></tr>
+  <tr><td><b>Applications</b></td><td>React, React Native, Flask, Django, PostgreSQL</td></tr>
+  <tr><td><b>Delivery</b></td><td>Git, Docker, GitHub Actions, pytest</td></tr>
 </table>
-
-<div align="center">
-
-
-[![GitHub followers](https://img.shields.io/github/followers/AkankshCaimi.svg?style=social&label=Follow)](https://github.com/AkankshCaimi?tab=followers)
-
-</div>
