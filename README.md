@@ -1,7 +1,9 @@
+<!-- Keep "prefers-color-scheme:dark" unspaced in the max-width sources. For readers who fix GitHub's theme,
+     GitHub rewrites the spaced form to match at any width, so desktops would get the compact panels. -->
 <p align="center">
   <a href="https://akankshcaimi.github.io/akanksh-caimi-portfolio/threshold/">
     <picture>
-      <source media="(max-width: 900px) and (prefers-color-scheme: dark)" srcset="assets/hero-dark-mobile.svg">
+      <source media="(max-width: 900px) and (prefers-color-scheme:dark)" srcset="assets/hero-dark-mobile.svg">
       <source media="(max-width: 900px)" srcset="assets/hero-light-mobile.svg">
       <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
       <img src="assets/hero-light.svg" alt="Akanksh Caimi, Applied AI and Software Engineer. MSc Applied Artificial Intelligence, University of Warwick, 2025-26. B.Tech Computer Science and Engineering, IIT Ropar, 2021-25.">
@@ -19,7 +21,7 @@ I build AI systems and the software around them. My MSc research was on the miti
 <p align="center">
   <a href="#tech-stack">
     <picture>
-      <source media="(max-width: 1000px) and (prefers-color-scheme: dark)" srcset="assets/stack-dark-mobile.svg">
+      <source media="(max-width: 1000px) and (prefers-color-scheme:dark)" srcset="assets/stack-dark-mobile.svg">
       <source media="(max-width: 1000px)" srcset="assets/stack-light-mobile.svg">
       <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
       <img src="assets/stack-light.svg" alt="Languages: Python, TypeScript, JavaScript, Go, Java, C++, C, Bash. AI and ML: PyTorch, Hugging Face, LangChain, TensorFlow, Keras, scikit-learn, SciPy, OpenCV. Frontend: React, React Native, Expo, Vue.js, Next.js, Tailwind CSS, Vite, shadcn/ui. Backend: Flask, Django, Node.js, Express, Socket.IO, WebRTC, Gunicorn, Sentry. Data: PostgreSQL, Redis, SQLite, MongoDB, Firebase, Neon, pandas, NumPy. Cloud and CI: Docker, Google Cloud, Azure, AWS, Git, GitHub Actions, pytest, Vitest. Learning next: LangGraph, MCP, CrewAI, Pydantic, FastAPI, Kubernetes, Terraform, MLflow.">
@@ -36,7 +38,7 @@ I build AI systems and the software around them. My MSc research was on the miti
 <p align="center">
   <a href="https://github.com/AkankshCaimi/LLM-Abstention-Tuning">
     <picture>
-      <source media="(max-width: 1000px) and (prefers-color-scheme: dark)" srcset="assets/arch-abstention-dark-mobile.svg">
+      <source media="(max-width: 1000px) and (prefers-color-scheme:dark)" srcset="assets/arch-abstention-dark-mobile.svg">
       <source media="(max-width: 1000px)" srcset="assets/arch-abstention-light-mobile.svg">
       <source media="(prefers-color-scheme: dark)" srcset="assets/arch-abstention-dark.svg">
       <img src="assets/arch-abstention-light.svg" alt="Pipeline: TriviaQA questions, eight sampled answers each, graded by Qwen2.5-32B, turned into threshold-conditioned pairs, used for LoRA fine-tuning, then evaluated at 12 thresholds. At t = 0.9 the error rate is 3.0% tuned against 18.2% untuned for Mistral-7B, 1.6% against 11.6% for Llama-3.1-8B, and 4.6% against 24.2% for Gemma-2-9B.">
@@ -58,7 +60,7 @@ MSc dissertation. [Code and results](https://github.com/AkankshCaimi/LLM-Abstent
 <p align="center">
   <a href="https://github.com/AkankshCaimi/community-centre-website">
     <picture>
-      <source media="(max-width: 1000px) and (prefers-color-scheme: dark)" srcset="assets/arch-booking-dark-mobile.svg">
+      <source media="(max-width: 1000px) and (prefers-color-scheme:dark)" srcset="assets/arch-booking-dark-mobile.svg">
       <source media="(max-width: 1000px)" srcset="assets/arch-booking-light-mobile.svg">
       <source media="(prefers-color-scheme: dark)" srcset="assets/arch-booking-dark.svg">
       <img src="assets/arch-booking-light.svg" alt="Architecture: a React 19 client calls a Flask API on Google Cloud Run over /api/v1, which uses psycopg 3 to reach PostgreSQL on Neon. Cloud Scheduler starts hourly Cloud Run jobs from the same Docker image. PostgreSQL enforces one booking per day with a GiST exclusion constraint. GitHub Actions lints, tests and builds the image on every pull request.">
@@ -80,7 +82,7 @@ Full-stack project, in development. [Code](https://github.com/AkankshCaimi/commu
 <p align="center">
   <a href="https://akankshcaimi.github.io/Chinatown-Board-Game/">
     <picture>
-      <source media="(max-width: 1000px) and (prefers-color-scheme: dark)" srcset="assets/arch-chinatown-dark-mobile.svg">
+      <source media="(max-width: 1000px) and (prefers-color-scheme:dark)" srcset="assets/arch-chinatown-dark-mobile.svg">
       <source media="(max-width: 1000px)" srcset="assets/arch-chinatown-light-mobile.svg">
       <source media="(prefers-color-scheme: dark)" srcset="assets/arch-chinatown-dark.svg">
       <img src="assets/arch-chinatown-light.svg" alt="Architecture: a player&#x27;s action is validated by legal(state, action) and pushed to an ordered log in Firebase Realtime Database. Every client receives the log through onValue, replays it from the seed with a pure reducer, and renders the same state.">
