@@ -3,64 +3,84 @@
     <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/hero-dark-mobile.svg">
     <source media="(max-width: 600px)" srcset="assets/hero-light-mobile.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-    <img src="assets/hero-light.svg" width="100%" alt="Akanksh Caimi, applied AI and software engineer. MSc Applied Artificial Intelligence, University of Warwick, 2026. B.Tech Computer Science and Engineering, IIT Ropar, 2025.">
+    <img src="assets/hero-light.svg" width="100%" alt="Akanksh Caimi, Applied AI and Software Engineer. MSc Applied Artificial Intelligence, University of Warwick, 2025-26. B.Tech Computer Science and Engineering, IIT Ropar, 2021-25.">
   </picture>
 </a>
 
-I build AI systems and the software around them. My MSc research trained language models to say “I don’t know” when they aren’t confident enough to answer. Before that, I studied computer science and engineering at IIT Ropar.
+I build AI systems and the software around them. My MSc research was on the mitigation of hallucination in LLMs. I like building things end to end: fine-tuning and evaluation pipelines for LLMs, full-stack web apps, and real-time multiplayer games.
 
-[LinkedIn](https://www.linkedin.com/in/akanksh-caimi/) &nbsp;·&nbsp; [Portfolio](https://akankshcaimi.github.io/akanksh-caimi-portfolio/threshold/)
+<a href="https://www.linkedin.com/in/akanksh-caimi/"><img src="assets/link-linkedin.svg" height="38" alt="LinkedIn"></a>&nbsp;
+<a href="https://akankshcaimi.github.io/akanksh-caimi-portfolio/threshold/"><img src="assets/link-portfolio.svg" height="38" alt="Portfolio"></a>
 
-### Teaching language models when not to answer
+## Tech stack
+
+<a href="#tech-stack">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/stack-dark-mobile.svg">
+    <source media="(max-width: 600px)" srcset="assets/stack-light-mobile.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
+    <img src="assets/stack-light.svg" width="100%" alt="Languages: Python, TypeScript, JavaScript, Go, Java, C++, C, Bash. AI and ML: PyTorch, Hugging Face, LangChain, TensorFlow, Keras, scikit-learn, SciPy, OpenCV. Frontend: React, React Native, Expo, Vue.js, Next.js, Tailwind CSS, Vite, shadcn/ui. Backend: Flask, Django, Node.js, Express, Socket.IO, WebRTC, Gunicorn, Sentry. Data: PostgreSQL, Redis, SQLite, MongoDB, Firebase, Neon, pandas, NumPy. Cloud and CI: Docker, Google Cloud, Azure, AWS, GitHub Actions, Git, pytest, Vitest. Learning next: LangGraph, MCP, CrewAI, Pydantic, FastAPI, Kubernetes, Terraform, MLflow.">
+  </picture>
+</a>
+
+## Projects
+
+### LLM hallucination mitigation
+
+`Python` `PyTorch` `Transformers` `PEFT` `LoRA` `bitsandbytes` `Datasets` `SciPy`
 
 <a href="https://github.com/AkankshCaimi/LLM-Abstention-Tuning">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/abstention-dark-mobile.svg">
-    <source media="(max-width: 600px)" srcset="assets/abstention-light-mobile.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/abstention-dark.svg">
-    <img src="assets/abstention-light.svg" width="100%" alt="500 trivia questions put to a fine-tuned Mistral-7B. As the required confidence rises from 0 to 0.9, wrong answers fall from 146 to 15 and declined questions rise from 11 to 287.">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/arch-abstention-dark-mobile.svg">
+    <source media="(max-width: 600px)" srcset="assets/arch-abstention-light-mobile.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/arch-abstention-dark.svg">
+    <img src="assets/arch-abstention-light.svg" width="100%" alt="Pipeline: TriviaQA questions, eight sampled answers each, graded by Qwen2.5-32B, turned into threshold-conditioned pairs, used for LoRA fine-tuning, then evaluated at 12 thresholds. At t = 0.9 the error rate is 3.0% tuned against 18.2% untuned for Mistral-7B, 1.6% against 11.6% for Llama-3.1-8B, and 4.6% against 24.2% for Gemma-2-9B.">
   </picture>
 </a>
 
-My MSc dissertation. Each dot is one of 500 trivia questions put to a Mistral-7B model I fine-tuned. As the confidence it needs before answering rises from 0 to 0.9, wrong answers fall from 146 to 15. The cost is that it answers fewer questions: 43%, down from 98%.
+- **Method:** threshold-conditioned SFT. The target is the answer when the base model’s sampled accuracy p reaches the prompt’s confidence threshold t, and “I don’t know.” when it doesn’t.
+- **Training:** LoRA (r = 16, α = 32, all linear layers) on Mistral-7B, Llama-3.1-8B and Gemma-2-9B, with bf16, gradient checkpointing and completion-only loss.
+- **Evaluation:** Qwen2.5-32B as a 4-bit LLM judge (weighted Cohen’s κ = 0.864 against Gemini), exact McNemar tests and paired bootstrap intervals.
+- **Result:** at t = 0.9, error on 500 held-out TriviaQA questions is 1.6–4.6% tuned against 11.6–24.2% untuned, at 38–54% coverage (71–94% untuned).
 
-Python, PyTorch, Hugging Face, LoRA &nbsp;·&nbsp; [Code and results](https://github.com/AkankshCaimi/LLM-Abstention-Tuning)
+MSc dissertation. [Code and results](https://github.com/AkankshCaimi/LLM-Abstention-Tuning)
 
-### Hall bookings for a community centre
+### Community-centre booking platform
+
+`React 19` `Vite` `Tailwind CSS` `Python` `Flask` `PostgreSQL` `Docker` `Google Cloud Run` `GitHub Actions`
 
 <a href="https://github.com/AkankshCaimi/community-centre-website">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/bookings-dark-mobile.svg">
-    <source media="(max-width: 600px)" srcset="assets/bookings-light-mobile.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/bookings-dark.svg">
-    <img src="assets/bookings-light.svg" width="100%" alt="A sample week of hall bookings: requests arrive, most are accepted, and one left unanswered for 48 hours is declined automatically.">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/arch-booking-dark-mobile.svg">
+    <source media="(max-width: 600px)" srcset="assets/arch-booking-light-mobile.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/arch-booking-dark.svg">
+    <img src="assets/arch-booking-light.svg" width="100%" alt="Architecture: a React 19 client calls a Flask API on Google Cloud Run over /api/v1, which uses psycopg 3 to reach PostgreSQL on Neon. Cloud Scheduler starts hourly Cloud Run jobs from the same Docker image. PostgreSQL enforces one booking per day with a GiST exclusion constraint. GitHub Actions lints, tests and builds the image on every pull request.">
   </picture>
 </a>
 
-A full-stack booking site for a community centre in Coventry, in development. Visitors request the hall, an admin accepts or declines, and any request left for 48 hours is declined automatically.
+- **API:** Flask 3.1 under `/api/v1`, layered into routes, services and repositories over psycopg 3, with per-IP rate limiting.
+- **Data integrity:** a GiST exclusion constraint on a generated `daterange` rules out double bookings, and submissions serialise on a transaction-level advisory lock.
+- **Background jobs:** Cloud Scheduler starts hourly Cloud Run jobs that auto-decline stale requests and purge personal data, claiming rows with `FOR UPDATE SKIP LOCKED`.
+- **Security:** Argon2id password hashes, session tokens stored as SHA-256 hashes, and `Secure`, `HttpOnly`, `SameSite=Strict` cookies.
 
-React, Flask, PostgreSQL, Docker &nbsp;·&nbsp; [Code](https://github.com/AkankshCaimi/community-centre-website)
+Full-stack project, in development. [Code](https://github.com/AkankshCaimi/community-centre-website)
 
-### Chinatown, the board game, in your browser
+### Chinatown: real-time multiplayer board game
+
+`JavaScript` `Firebase Realtime Database` `Firebase Auth` `Web Crypto API` `GitHub Pages`
 
 <a href="https://akankshcaimi.github.io/Chinatown-Board-Game/">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/chinatown-dark-mobile.svg">
-    <source media="(max-width: 600px)" srcset="assets/chinatown-light-mobile.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/chinatown-dark.svg">
-    <img src="assets/chinatown-light.svg" width="100%" alt="The Chinatown board: 85 lots across six blocks filling with shops from 1965 to 1970.">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/arch-chinatown-dark-mobile.svg">
+    <source media="(max-width: 600px)" srcset="assets/arch-chinatown-light-mobile.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/arch-chinatown-dark.svg">
+    <img src="assets/arch-chinatown-light.svg" width="100%" alt="Architecture: a player&#x27;s action is validated by legal(state, action) and pushed to an ordered log in Firebase Realtime Database. Every client receives the log through onValue, replays it from the seed with a pure reducer, and renders the same state.">
   </picture>
 </a>
 
-A free-time project. Three to five players trade lots and build shops across six years, on one shared screen or each on their own device.
+- **State:** event-sourced. A pure reducer replays an ordered action log over a seed, so undo, saves and multiplayer sync share one code path.
+- **Concurrency:** clients append with `push()` and replay the same log in the same order, skipping actions that are no longer legal, so simultaneous moves converge.
+- **Rooms:** seats are claimed with `runTransaction()`. Presence uses `onDisconnect()` and a 10-second heartbeat, with host failover after 45 seconds.
+- **Randomness:** `crypto.getRandomValues()` with rejection sampling, recorded in each action so every replay is deterministic.
 
-HTML, CSS, JavaScript &nbsp;·&nbsp; [Play it](https://akankshcaimi.github.io/Chinatown-Board-Game/) &nbsp;·&nbsp; [Code](https://github.com/AkankshCaimi/Chinatown-Board-Game)
-
-### Tools I use
-
-<table>
-  <tr><td><b>Languages</b></td><td>Python, C/C++, JavaScript, SQL</td></tr>
-  <tr><td><b>AI</b></td><td>PyTorch, TensorFlow, Hugging Face, scikit-learn</td></tr>
-  <tr><td><b>Applications</b></td><td>React, React Native, Flask, Django, PostgreSQL</td></tr>
-  <tr><td><b>Delivery</b></td><td>Git, Docker, GitHub Actions, pytest</td></tr>
-</table>
+Free-time project. [Play it](https://akankshcaimi.github.io/Chinatown-Board-Game/) or read the [code](https://github.com/AkankshCaimi/Chinatown-Board-Game).
