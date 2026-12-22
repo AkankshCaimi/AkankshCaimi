@@ -1,6 +1,8 @@
 """Draws the panels in assets/. Run: python3 tools/build_panels.py
 
-Each panel comes in light and dark, desktop and mobile. GitHub shows SVGs as
+Each panel comes in light and dark, wide and compact. The compact one serves
+phones and part-width windows, where a profile README is only 300 to 600px
+wide; the README picks between them. GitHub shows SVGs as
 images, so they can't load fonts, files or scripts: logos are inlined from
 logos.json, and the hero's motion is CSS that ends on a complete picture.
 """
@@ -22,14 +24,21 @@ THEMES = {
 
 
 def width(mobile):
-    return 440 if mobile else 880
+    return 360 if mobile else 880
+
+
+def size_attrs(mobile, height):
+    """The compact panels are drawn at 360 and shown up to 440 wide."""
+    w = width(mobile)
+    shown = 440 if mobile else 880
+    return f'viewBox="0 0 {w} {height}" width="{shown}" height="{round(height * shown / w)}"'
 
 
 def frame(mobile, height, title, body, c, css, label):
     w = width(mobile)
     lights = "".join(f'<circle cx="{22 + i * 17}" cy="18" r="4.5" fill="none" stroke="{c["mute"]}" stroke-opacity=".6"/>'
                      for i in range(3))
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {height}" width="{w}" height="{height}" role="img" aria-label="{html.escape(label)}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" {size_attrs(mobile, height)} role="img" aria-label="{html.escape(label)}">
 <style>text{{font-family:{MONO};font-size:14px;fill:{c["text"]};white-space:pre}}.m{{fill:{c["mute"]}}}.g{{fill:{c["gold"]}}}
 @keyframes on{{from{{fill-opacity:0}}to{{fill-opacity:1}}}}
 @keyframes up{{from{{opacity:0;transform:translateY(5px)}}to{{opacity:1;transform:none}}}}
@@ -72,8 +81,8 @@ LETTERS = {
 
 
 def hero(c, mobile):
-    cols, rows, step, left, top, pad = (26, 18, 14.6, 37.5, 62, 2) if mobile else (26, 20, 9.6, 34, 96, 3)
-    small, big = (4.6, 9.6) if mobile else (3.4, 6.6)
+    cols, rows, step, left, top, pad = (26, 18, 11.9, 31.2, 60, 2) if mobile else (26, 20, 9.6, 34, 96, 3)
+    small, big = (3.8, 7.8) if mobile else (3.4, 6.6)
     lit = {(offset + col * 2 + i, pad + row * 2 + j)
            for offset, letter in ((2, "A"), (14, "C"))
            for row, bits in enumerate(LETTERS[letter]) for col, bit in enumerate(bits) if bit == "1"
@@ -84,7 +93,7 @@ def hero(c, mobile):
             diagonals.setdefault((x + y, (x, y) in lit), []).append((round(left + x * step, 1), round(top + y * step, 1)))
     body = "".join(f'<path class="{"n" if on else "o"}" style="animation-delay:{d * .055:.2f}s,{2.5 + d * .055:.2f}s" d="{dots(p)}"/>'
                    for (d, on), p in sorted(diagonals.items(), key=lambda kv: (kv[0][1], kv[0][0])))
-    x, y = (28, 356) if mobile else (330, 74)
+    x, y = (24, 302) if mobile else (330, 74)
     body += typed(x, y, "whoami", .5)
     body += rise(1.1, f'<text x="{x}" y="{y + 40}" style="font-size:33px;font-weight:600;letter-spacing:-.6px">Akanksh Caimi</text>')
     body += rise(1.3, f'<text class="g" x="{x}" y="{y + 67}" style="font-size:15.5px">Applied AI and Software Engineer</text>')
@@ -92,12 +101,13 @@ def hero(c, mobile):
     for i, (award, subject, place, year) in enumerate((
             ("MSc", "Applied Artificial Intelligence", "University of Warwick", "2025-26"),
             ("B.Tech", "Computer Science and Engineering", "IIT Ropar", "2021-25"))):
-        row = y + 139 + i * 48
-        where = f"{place}, {year}" if mobile else place
-        side = "" if mobile else f'<text class="m" x="846" y="{row}" text-anchor="end">{year}</text>'
-        body += rise(3.3 + i * .3, f'<text class="g" x="{x}" y="{row}">{award}</text><text x="{x + 74}" y="{row}">{subject}</text>'
-                                   f'{side}<text class="m" x="{x + 74}" y="{row + 20}">{where}</text>')
-    body += f'<text x="{x}" y="{y + 244}"><tspan class="g k" style="animation-delay:4.4s">$ </tspan><tspan class="cur">█</tspan></text>'
+        row = y + 139 + i * (74 if mobile else 48)
+        sx, sy = (x, row + 21) if mobile else (x + 74, row)
+        body += rise(3.3 + i * .3, f'<text class="g" x="{x}" y="{row}">{award}</text><text x="{sx}" y="{sy}">{subject}</text>'
+                                   f'<text class="m" x="{336 if mobile else 846}" y="{row}" text-anchor="end">{year}</text>'
+                                   f'<text class="m" x="{sx}" y="{sy + 20}">{place}</text>')
+    end = y + (296 if mobile else 244)
+    body += f'<text x="{x}" y="{end}"><tspan class="g k" style="animation-delay:4.4s">$ </tspan><tspan class="cur">█</tspan></text>'
     css = f'''.o,.n{{fill:none;stroke-linecap:round}}
 .o{{stroke:{c["off"]};stroke-width:{small};animation:grow0 .4s ease-out both,wave0 9s ease-in-out infinite}}
 .n{{stroke:{c["gold"]};stroke-width:{big};animation:grow1 .5s ease-out both,wave1 9s ease-in-out infinite}}
@@ -105,7 +115,7 @@ def hero(c, mobile):
 @keyframes wave0{{0%,14%,100%{{stroke:{c["off"]};stroke-width:{small}}}6%{{stroke:{c["faint"]};stroke-width:{small * 1.45:.1f}}}}}
 @keyframes wave1{{0%,14%,100%{{stroke-width:{big}}}6%{{stroke-width:{big * 1.32:.1f}}}}}
 .cur{{fill:{c["gold"]};animation:on .01s linear 4.4s both,blink 1.1s step-end 4.6s infinite}}'''
-    return frame(mobile, y + 270, "akanksh@github: ~", body, c, css,
+    return frame(mobile, end + 26, "akanksh@github: ~", body, c, css,
                  "Akanksh Caimi, Applied AI and Software Engineer. MSc Applied Artificial Intelligence, University of Warwick, "
                  "2025-26. B.Tech Computer Science and Engineering, IIT Ropar, 2021-25.")
 
@@ -153,7 +163,7 @@ def panel(mobile, height, body, c, label):
     """A still panel: names in GitHub's own font, code in monospace."""
     w = width(mobile)
     base, title, code = (15, 16.5, 13.5) if mobile else (13, 14.5, 12)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {height}" width="{w}" height="{height}" role="img" aria-label="{html.escape(label)}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" {size_attrs(mobile, height)} role="img" aria-label="{html.escape(label)}">
 <style>text{{font-family:{SANS};font-size:{base}px;fill:{c["text"]};white-space:pre}}.t{{font-size:{title}px;font-weight:600}}.m{{fill:{c["mute"]}}}.c{{font-family:{MONO};font-size:{code}px}}.h{{stroke:{c["bg"]};stroke-width:6px;stroke-linejoin:round;paint-order:stroke}}</style>
 <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 .5 7.5 4 0 7.5Z" fill="{c["gold"]}"/></marker></defs>
 <rect x=".5" y=".5" width="{w - 1}" height="{height - 1}" rx="11" fill="{c["bg"]}" stroke="{c["edge"]}"/>
@@ -167,23 +177,23 @@ STACK = (
     ("Frontend", "react reactnative expo vuedotjs nextdotjs tailwindcss vite shadcnui"),
     ("Backend", "flask django nodedotjs express socketdotio webrtc gunicorn sentry"),
     ("Data", "postgresql redis sqlite mongodb firebase neon pandas numpy"),
-    ("Cloud and CI", "docker googlecloud azure amazonwebservices githubactions git pytest vitest"),
+    ("Cloud and CI", "docker googlecloud azure amazonwebservices git githubactions pytest vitest"),
     ("Learning next", "langgraph modelcontextprotocol crewai pydantic fastapi kubernetes terraform mlflow"),
 )
 
 
 def stack(c, mobile):
-    cols, left, pitch, size, row_h, head = (4, 16, 102, 50, 88, 36) if mobile else (8, 166, 86, 46, 90, 0)
+    cols, left, pitch, size, row_h, head = (4, 16, 82, 46, 84, 36) if mobile else (8, 166, 86, 46, 90, 0)
     body, y = "", 6
     for i, (group, keys) in enumerate(STACK):
         keys = keys.split()
         if i:
-            body += f'<path d="M{16 if mobile else 28} {y + .5}H{424 if mobile else 852}" stroke="{c["line"]}"/>'
+            body += f'<path d="M{16 if mobile else 28} {y + .5}H{344 if mobile else 852}" stroke="{c["line"]}"/>'
         body += text(20, y + 28, group, "t") if mobile else text(28, y + 42, group, "t")
         for k, key in enumerate(keys):
             cx, top = left + (k % cols + .5) * pitch, y + head + (k // cols) * row_h + 14
             body += tile(key, cx - size / 2, top, size, c, outline=group == "Learning next")
-            body += text(cx, top + size + (19 if mobile else 18), LOGOS[key]["label"], anchor="middle", size=14 if mobile else 12.5)
+            body += text(cx, top + size + (19 if mobile else 18), LOGOS[key]["label"], anchor="middle", size=13.5 if mobile else 12.5)
         y += head + -(-len(keys) // cols) * row_h + (10 if mobile else 0)
     names = " ".join(f"{group}: {', '.join(LOGOS[k]['label'] for k in keys.split())}." for group, keys in STACK)
     return panel(mobile, y + 6, body, c, names)
@@ -228,7 +238,7 @@ def system(c, mobile, client, server, store, source, worker, forward, link, stri
     top_labels, low_labels = link["top"], link["low"]
     body = ""
     if mobile:
-        x, w, y, gap = 20, 400, 20, 52
+        x, w, y, gap = 16, 328, 18, 52
         if zone:
             tiles, title, detail = zone
             body += "".join(tile(k, x + i * 38, y, 32, c) for i, k in enumerate(tiles)) + text(x, y + 56, title, "t") + text(x, y + 78, detail, "m")
@@ -280,7 +290,7 @@ def booking(c, mobile):
         jobs = ((("ruff", "eslint"), "Lint", "Ruff, ESLint"),
                 (("pytest", "vitest"), "Test", "480 pytest, 200 Vitest"),
                 (("docker",), "Build", "multi-stage image"))
-        x0 = 20 if mobile else 28
+        x0 = 16 if mobile else 28
         body = f'<path d="M{x0} {y - 14.5}H{width(mobile) - x0}" stroke="{c["line"]}"/>'
         size = 32 if mobile else 26
         if mobile:
@@ -321,14 +331,14 @@ def chinatown(c, mobile):
     def log(c, mobile, y):
         """The event log itself, with real action types."""
         actions = ["DEAL_KEEP", "DRAW_TILES", "TRADE", "PLACE", "END_BUILD", "PAYOUT", "SET_FIRST"]
-        x0 = 20 if mobile else 28
+        x0 = 16 if mobile else 28
         size, char, high, step = (13.5, 8.3, 32, 42) if mobile else (12, 7.4, 28, 0)
         body = f'<path d="M{x0} {y - 14.5}H{width(mobile) - x0}" stroke="{c["line"]}"/>'
         body += text(x0, y + 22, "Event log", "t")
         x, row = (x0, y + 40) if mobile else (x0 + 88, y + 3)
         for i, name in enumerate(["seed"] + actions + ["state"]):
             w = round(len(name) * char + 20)
-            if mobile and x + w > 420:
+            if mobile and x + w > 344:
                 x, row = x0, row + step
             ends = name in ("seed", "state")
             body += (f'<rect x="{x + .5}" y="{row + .5}" width="{w - 1}" height="{high - 1}" rx="6" fill="{c["bg"] if ends else c["bar"]}" '
@@ -338,7 +348,7 @@ def chinatown(c, mobile):
 
     return system(
         c, mobile,
-        zone=(("javascript", "html5", "css", "github"), "Browser client", "no framework or build step, on GitHub Pages"),
+        zone=(("javascript", "html5", "css", "github"), "Browser client", "no build step, on GitHub Pages"),
         client=((), "Player input", ("`Session.send(action)", "one call for every move")),
         server=((), "Validate", ("`legal(state, action)", "18 action types: check, apply")),
         store=(("firebase",), "Firebase Realtime DB",
@@ -373,7 +383,7 @@ PIPELINE = (
 
 
 def abstention(c, mobile):
-    x0, size, step, tx, top = (20, 42, 88, 78, 62) if mobile else (28, 36, 68, 80, 58)
+    x0, size, step, tx, top = (16, 42, 88, 72, 60) if mobile else (28, 36, 68, 80, 58)
     body = text(x0, 38 if mobile else 36, "Training and evaluation pipeline", "t")
     for i, (key, name, one, two) in enumerate(PIPELINE):
         y = top + i * step
@@ -385,11 +395,11 @@ def abstention(c, mobile):
         else:
             body += text(tx, y + 14, name, "t") + text(tx, y + 33, f"{one} {two}", "m")
 
-    left, right, plot_h, facet = (62, 366, 92, 146) if mobile else (546, 798, 76, 122)
+    left, right, plot_h, facet = (54, 284, 86, 140) if mobile else (546, 798, 76, 122)
     edge = x0 if mobile else 508
     y = top + len(PIPELINE) * step + 14 if mobile else 36
     if mobile:
-        body += f'<path d="M20 {y - 26.5}H420" stroke="{c["line"]}"/>'
+        body += f'<path d="M16 {y - 26.5}H344" stroke="{c["line"]}"/>'
         y += 8
     else:
         body += f'<path d="M476.5 28V{top + 6 * step - 14}" stroke="{c["line"]}"/>'
