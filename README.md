@@ -24,7 +24,7 @@ I build AI systems and the software around them. My MSc research was on the miti
       <source media="(max-width: 1000px) and (prefers-color-scheme:dark)" srcset="assets/stack-dark-mobile.svg">
       <source media="(max-width: 1000px)" srcset="assets/stack-light-mobile.svg">
       <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
-      <img src="assets/stack-light.svg" alt="Languages: Python, TypeScript, JavaScript, Go, Java, C++, C, Bash. AI and ML: PyTorch, Hugging Face, LangChain, TensorFlow, Keras, scikit-learn, SciPy, OpenCV. Frontend: React, React Native, Expo, Vue.js, Next.js, Tailwind CSS, Vite, shadcn/ui. Backend: Flask, Django, Node.js, Express, Socket.IO, WebRTC, Gunicorn, Sentry. Data: PostgreSQL, Redis, SQLite, MongoDB, Firebase, Neon, pandas, NumPy. Cloud and CI: Docker, Google Cloud, Azure, AWS, Git, GitHub Actions, pytest, Vitest. Learning next: LangGraph, MCP, CrewAI, Pydantic, FastAPI, Kubernetes, Terraform, MLflow.">
+      <img src="assets/stack-light.svg" alt="Languages: Python, TypeScript, JavaScript, Go, Java, C++, C, Bash. AI and ML: PyTorch, Hugging Face, LangChain, TensorFlow, Keras, scikit-learn, OpenCV, Jupyter. Frontend: React, React Native, Expo, Vue.js, Next.js, Tailwind CSS, Vite, shadcn/ui. Backend: Flask, Django, Node.js, Express, Socket.IO, WebRTC, Gunicorn, Sentry. Data: PostgreSQL, Redis, SQLite, MongoDB, Firebase, Neon, pandas, NumPy. Cloud and CI: Docker, Google Cloud, Azure, AWS, Git, GitHub Actions, pytest, Vitest. Learning next: LangGraph, MCP, CrewAI, Pydantic, FastAPI, Kubernetes, Terraform, MLflow.">
     </picture>
   </a>
 </p>
@@ -33,7 +33,7 @@ I build AI systems and the software around them. My MSc research was on the miti
 
 ### LLM hallucination mitigation
 
-<code>Python</code> <code>PyTorch</code> <code>Transformers</code> <code>PEFT</code> <code>LoRA</code> <code>bitsandbytes</code> <code>Datasets</code> <code>SciPy</code>
+<code>Python</code> <code>PyTorch</code> <code>Transformers</code> <code>PEFT</code> <code>LoRA</code> <code>bitsandbytes</code> <code>Datasets</code>
 
 <p align="center">
   <a href="https://github.com/AkankshCaimi/LLM-Abstention-Tuning">
@@ -48,8 +48,8 @@ I build AI systems and the software around them. My MSc research was on the miti
 
 - **Method:** threshold-conditioned SFT. The target is the answer when the base model’s sampled accuracy p reaches the prompt’s confidence threshold t, and “I don’t know.” when it doesn’t.
 - **Training:** LoRA (r = 16, α = 32, all linear layers) on Mistral-7B, Llama-3.1-8B and Gemma-2-9B, with bf16, gradient checkpointing and completion-only loss.
-- **Evaluation:** Qwen2.5-32B as a 4-bit LLM judge (weighted Cohen’s κ = 0.864 against Gemini), exact McNemar tests and paired bootstrap intervals.
-- **Result:** at t = 0.9, error on 500 held-out TriviaQA questions is 1.6–4.6% tuned against 11.6–24.2% untuned, at 38–54% coverage (71–94% untuned).
+- **Evaluation:** a 4-bit Qwen2.5-32B LLM judge (Cohen’s κ = 0.864 against Gemini, inverse-probability weighted, with 10,000 paired bootstrap resamples), then exact McNemar tests of tuned against untuned answers.
+- **Result:** at t = 0.9, error on 500 held-out TriviaQA questions is 1.6–4.6% tuned against 11.6–24.2% untuned, at 38–&#8288;54% coverage (71–94% untuned).
 
 MSc dissertation. [Code and results](https://github.com/AkankshCaimi/LLM-Abstention-Tuning)
 

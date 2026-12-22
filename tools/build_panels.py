@@ -173,7 +173,7 @@ def panel(mobile, height, body, c, label):
 
 STACK = (
     ("Languages", "python typescript javascript go java cplusplus c gnubash"),
-    ("AI and ML", "pytorch huggingface langchain tensorflow keras scikitlearn scipy opencv"),
+    ("AI and ML", "pytorch huggingface langchain tensorflow keras scikitlearn opencv jupyter"),
     ("Frontend", "react reactnative expo vuedotjs nextdotjs tailwindcss vite shadcnui"),
     ("Backend", "flask django nodedotjs express socketdotio webrtc gunicorn sentry"),
     ("Data", "postgresql redis sqlite mongodb firebase neon pandas numpy"),
@@ -288,7 +288,7 @@ def booking(c, mobile):
 
     def checks(c, mobile, y):
         jobs = ((("ruff", "eslint"), "Lint", "Ruff, ESLint"),
-                (("pytest", "vitest"), "Test", "480 pytest, 200 Vitest"),
+                (("pytest", "vitest"), "Test", "481 pytest, 200 Vitest"),
                 (("docker",), "Build", "multi-stage image"))
         x0 = 16 if mobile else 28
         body = f'<path d="M{x0} {y - 14.5}H{width(mobile) - x0}" stroke="{c["line"]}"/>'
@@ -378,7 +378,7 @@ PIPELINE = (
     ("qwen", "Qwen2.5-32B grader, NF4", "p = correct / 8;", "Cohen’s κ = 0.864 vs Gemini"),
     ("python", "Threshold-conditioned pairs", "p ≥ t: the answer;", "p < t: “I don’t know.”"),
     ("huggingface", "PEFT LoRA fine-tuning", "r = 16, α = 32, all-linear,", "completion-only loss"),
-    ("scipy", "SciPy evaluation", "12 thresholds, exact McNemar,", "10,000 bootstrap resamples"),
+    ("python", "Statistical evaluation", "12 thresholds, exact McNemar,", "10,000 bootstrap resamples"),
 )
 
 
