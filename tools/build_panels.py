@@ -17,9 +17,9 @@ MONO = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',m
 
 THEMES = {
     "dark": dict(bg="#0b111c", bar="#111927", line="#2c3240", edge="#3a3f4a", text="#f1ece1", mute="#8f97a5",
-                 gold="#e6be6a", jade="#4fb794", faint="#2b3444", off="#1c2535"),
+                 gold="#e6be6a", untuned="#8f97a5", faint="#2b3444", off="#1c2535"),
     "light": dict(bg="#fcfaf5", bar="#f4efe4", line="#e0d6c1", edge="#d3c7ad", text="#1b2230", mute="#666c78",
-                  gold="#966712", jade="#1d7d5b", faint="#cfc8b8", off="#ebe5d8"),
+                  gold="#966712", untuned="#8b919c", faint="#cfc8b8", off="#ebe5d8"),
 }
 
 
@@ -405,7 +405,7 @@ def abstention(c, mobile):
         body += f'<path d="M476.5 28V{top + 6 * step - 14}" stroke="{c["line"]}"/>'
     body += text(edge, y, "Error rate by confidence threshold t", "t")
     key_y = y + (26 if mobile else 22)
-    for x, colour, name in ((edge, c["gold"], "LoRA-tuned"), (edge + (124 if mobile else 108), c["mute"], "untuned")):
+    for x, colour, name in ((edge, c["gold"], "LoRA-tuned"), (edge + (124 if mobile else 108), c["untuned"], "untuned")):
         body += f'<path d="M{x} {key_y - 4.5}h18" stroke="{colour}" stroke-width="2" stroke-linecap="round"/>' + text(x + 25, key_y, name, "m")
     small = 13 if mobile else 11.5
     y = key_y + (20 if mobile else 14)
@@ -419,7 +419,7 @@ def abstention(c, mobile):
         for e in (0, 15, 30):
             gy = round(at(0, e)[1]) + .5
             body += f'<path d="M{left} {gy}H{right}" stroke="{c["line"]}"/>' + text(left - 8, gy + 4, f"{e}%", "m", "end", small)
-        for values, colour in ((base, c["mute"]), (tuned, c["gold"])):
+        for values, colour in ((base, c["untuned"]), (tuned, c["gold"])):
             points = [at(t, e) for t, e in zip(THRESHOLDS, values)]
             ex, ey = points[-1]
             body += (f'<path d="M{" ".join(f"{px} {py}" for px, py in points)}" fill="none" stroke="{colour}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'

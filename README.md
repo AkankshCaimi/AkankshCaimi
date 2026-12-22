@@ -33,7 +33,7 @@ I build AI systems and the software around them. My MSc research was on the miti
 
 ### LLM hallucination mitigation
 
-`Python` `PyTorch` `Transformers` `PEFT` `LoRA` `bitsandbytes` `Datasets` `SciPy`
+<code>Python</code> <code>PyTorch</code> <code>Transformers</code> <code>PEFT</code> <code>LoRA</code> <code>bitsandbytes</code> <code>Datasets</code> <code>SciPy</code>
 
 <p align="center">
   <a href="https://github.com/AkankshCaimi/LLM-Abstention-Tuning">
@@ -55,7 +55,7 @@ MSc dissertation. [Code and results](https://github.com/AkankshCaimi/LLM-Abstent
 
 ### Community-centre booking platform
 
-`React 19` `Vite` `Tailwind CSS` `Python` `Flask` `PostgreSQL` `Docker` `Google Cloud Run` `GitHub Actions`
+<code>React&nbsp;19</code> <code>Vite</code> <code>Tailwind&nbsp;CSS</code> <code>Python</code> <code>Flask</code> <code>PostgreSQL</code> <code>Docker</code> <code>Google&nbsp;Cloud&nbsp;Run</code> <code>GitHub&nbsp;Actions</code>
 
 <p align="center">
   <a href="https://github.com/AkankshCaimi/community-centre-website">
@@ -77,7 +77,7 @@ Full-stack project, in development. [Code](https://github.com/AkankshCaimi/commu
 
 ### Chinatown: real-time multiplayer board game
 
-`JavaScript` `Firebase Realtime Database` `Firebase Auth` `Web Crypto API` `GitHub Pages`
+<code>JavaScript</code> <code>Firebase&nbsp;Realtime&nbsp;Database</code> <code>Firebase&nbsp;Auth</code> <code>Web&nbsp;Crypto&nbsp;API</code> <code>GitHub&nbsp;Pages</code>
 
 <p align="center">
   <a href="https://akankshcaimi.github.io/Chinatown-Board-Game/">
